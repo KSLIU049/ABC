@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>特教行為支持平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #f3f6fb;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .sidebar-item {
+      transition: 0.2s ease;
+    }
+
+    .sidebar-item:hover {
+      background: #eef4ff;
+    }
+
+    .active-menu {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    input, textarea, select {
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 0.75rem;
+      width: 100%;
+      outline: none;
+      transition: 0.2s;
+      background: white;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .fade {
+      animation: fade 0.25s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+    }
+
+    @media(max-width: 768px){
+      .mobile-hidden {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loginPage" class="min-h-screen flex items-center justify-center p-6">
+    <div class="bg-white w-full max-w-md rounded-[32px] shadow-2xl p-8">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-slate-800 mb-2">特教行為支持平台</h1>
+        <p class="text-slate-500">學生行為觀察與介入方案管理系統</p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="text-sm text-slate-600">Email</label>
+          <input type="email" placeholder="teacher@example.com">
+        </div>
+
+        <div>
+          <label class="text-sm text-slate-600">密碼</label>
+          <input type="password" placeholder="••••••••">
+        </div>
+
+        <button onclick="login()" class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-3 rounded-2xl font-bold">
+          登入系統
+        </button>
+      </div>
+
+      <div class="mt-6 text-sm text-slate-500 text-center">
+        Demo 版本｜單一 HTML 原型
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden min-h-screen">
+    <div class="flex">
+      <aside class="mobile-hidden w-72 bg-white min-h-screen p-5 shadow-lg">
+        <div class="mb-8">
+          <h1 class="text-2xl font-bold text-blue-700">特教平台</h1>
+          <p class="text-sm text-slate-500 mt-1">行為支持管理系統</p>
+        </div>
+
+        <div class="space-y-2">
+          <button onclick="showPage('dashboard')" class="sidebar-item active-menu w-full text-left px-4 py-3 rounded-2xl" id="menu-dashboard">
+            📊 儀表板
+          </button>
+
+          <button onclick="showPage('students')" class="sidebar-item w-full text-left px-4 py-3 rounded-2xl" id="menu-students">
+            👩‍🎓 學生管理
+          </button>
+
+          <button onclick="showPage('records')" class="sidebar-item w-full text-left px-4 py-3 rounded-2xl" id="menu-records">
+            📝 行為紀錄
+          </button>
+
+          <button onclick="showPage('bip')" class="sidebar-item w-full text-left px-4 py-3 rounded-2xl" id="menu-bip">
+            🧩 行為介入方案
+          </button>
+
+          <button onclick="showPage('templates')" class="sidebar-item w-full text-left px-4 py-3 rounded-2xl" id="menu-templates">
+            📚 模板庫
+          </button>
+        </div>
+      </aside>
+
+      <main class="flex-1 p-4 md:p-8">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h2 class="text-3xl font-bold text-slate-800">歡迎回來</h2>
+            <p class="text-slate-500 mt-1">今天也一起支持孩子們的進步 ✨</p>
+          </div>
+
+          <button onclick="logout()" class="bg-white px-4 py-2 rounded-2xl shadow text-slate-700 hover:bg-slate-50">
+            登出
+          </button>
+        </div>
+
+        <section id="dashboard" class="fade space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="card">
+              <p class="text-slate-500 text-sm">今日新增紀錄</p>
+              <h3 class="text-4xl font-bold mt-2 text-blue-600">12</h3>
+            </div>
+
+            <div class="card">
+              <p class="text-slate-500 text-sm">需追蹤學生</p>
+              <h3 class="text-4xl font-bold mt-2 text-orange-500">5</h3>
+            </div>
+
+            <div class="card">
+              <p class="text-slate-500 text-sm">進行中方案</p>
+              <h3 class="text-4xl font-bold mt-2 text-emerald-500">8</h3>
+            </div>
+
+            <div class="card">
+              <p class="text-slate-500 text-sm">本週改善率</p>
+              <h3 class="text-4xl font-bold mt-2 text-purple-500">67%</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="card lg:col-span-2">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">近期行為紀錄</h3>
+                <button onclick="showPage('records')" class="text-blue-600 font-semibold">查看全部</button>
+              </div>
+
+              <div class="space-y-4">
+                <div class="border border-slate-200 rounded-2xl p-4">
+                  <div class="flex justify-between items-start gap-4">
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <h4 class="font-bold">王小明</h4>
+                        <span class="tag bg-red-100 text-red-700">情緒爆發</span>
+                      </div>
+                      <p class="text-slate-600 text-sm">於數學課中因活動轉換出現大聲喊叫與拍桌行為。</p>
+                    </div>
+                    <span class="text-sm text-slate-400">09:40</span>
+                  </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl p-4">
+                  <div class="flex justify-between items-start gap-4">
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <h4 class="font-bold">林小宇</h4>
+                        <span class="tag bg-yellow-100 text-yellow-700">離座行為</span>
+                      </div>
+                      <p class="text-slate-600 text-sm">上課期間頻繁離座，經視覺提示後返回座位。</p>
+                    </div>
+                    <span class="text-sm text-slate-400">11:15</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="text-xl font-bold mb-4">今日提醒</h3>
+
+              <div class="space-y-4">
+                <div class="bg-orange-50 border border-orange-100 rounded-2xl p-4">
+                  <h4 class="font-semibold text-orange-700">BIP 待更新</h4>
+                  <p class="text-sm text-orange-600 mt-1">2 位學生超過 14 天未更新。</p>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4">
+                  <h4 class="font-semibold text-blue-700">家長聯繫</h4>
+                  <p class="text-sm text-blue-600 mt-1">今日有 1 筆需回覆家長紀錄。</p>
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+                  <h4 class="font-semibold text-emerald-700">進步追蹤</h4>
+                  <p class="text-sm text-emerald-600 mt-1">王小明本週情緒事件下降 40%。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="students" class="hidden fade space-y-6">
+          <div class="flex flex-col md:flex-row gap-4 justify-between md:items-center">
+            <div>
+              <h3 class="text-2xl font-bold">學生管理</h3>
+              <p class="text-slate-500 mt-1">管理個案學生與基本資料</p>
+            </div>
+
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-2xl font-semibold">
+              ＋ 新增學生
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div class="card">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-xl font-bold">王小明</h4>
+                  <p class="text-slate-500">三年甲班</p>
+                </div>
+                <span class="tag bg-blue-100 text-blue-700">ASD</span>
+              </div>
+
+              <div class="space-y-2 text-sm text-slate-600">
+                <p>主要議題：情緒調節</p>
+                <p>目前方案：2 個</p>
+                <p>本月紀錄：18 筆</p>
+              </div>
+
+              <button class="mt-5 w-full bg-slate-100 hover:bg-slate-200 py-3 rounded-2xl font-semibold">
+                查看個案
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="text-xl font-bold">林小宇</h4>
+                  <p class="text-slate-500">二年乙班</p>
+                </div>
+                <span class="tag bg-purple-100 text-purple-700">ADHD</span>
+              </div>
+
+              <div class="space-y-2 text-sm text-slate-600">
+                <p>主要議題：專注力</p>
+                <p>目前方案：1 個</p>
+                <p>本月紀錄：9 筆</p>
+              </div>
+
+              <button class="mt-5 w-full bg-slate-100 hover:bg-slate-200 py-3 rounded-2xl font-semibold">
+                查看個案
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="records" class="hidden fade space-y-6">
+          <div class="flex flex-col md:flex-row gap-4 justify-between md:items-center">
+            <div>
+              <h3 class="text-2xl font-bold">行為觀察紀錄</h3>
+              <p class="text-slate-500 mt-1">ABC 行為觀察與事件追蹤</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            <div class="card">
+              <h4 class="text-xl font-bold mb-5">快速紀錄</h4>
+
+              <div class="space-y-4">
+                <div>
+                  <label class="text-sm text-slate-600">學生姓名</label>
+                  <select>
+                    <option>王小明</option>
+                    <option>林小宇</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="text-sm text-slate-600">行為類型</label>
+                  <select>
+                    <option>情緒爆發</option>
+                    <option>離座行為</option>
+                    <option>攻擊行為</option>
+                    <option>拒絕參與</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="text-sm text-slate-600">嚴重程度</label>
+                  <select>
+                    <option>輕度</option>
+                    <option>中度</option>
+                    <option>重度</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="text-sm text-slate-600">事件描述</label>
+                  <textarea rows="4" placeholder="輸入觀察到的行為..."></textarea>
+                </div>
+
+                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl font-bold">
+                  儲存紀錄
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 class="text-xl font-bold mb-5">完整 ABC 紀錄</h4>
+
+              <div class="space-y-4">
+                <div>
+                  <label class="text-sm text-slate-600">前事（Antecedent）</label>
+                  <textarea rows="3" placeholder="事件發生前的情境"></textarea>
+                </div>
+
+                <div>
+                  <label class="text-sm text-slate-600">行為（Behavior）</label>
+                  <textarea rows="3" placeholder="具體行為描述"></textarea>
+                </div>
+
+                <div>
+                  <label class="text-sm text-slate-600">後果（Consequence）</label>
+                  <textarea rows="3" placeholder="事件後的結果與他人反應"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-sm text-slate-600">持續時間</label>
+                    <input placeholder="例如：5 分鐘">
+                  </div>
+
+                  <div>
+                    <label class="text-sm text-slate-600">發生地點</label>
+                    <input placeholder="例如：教室">
+                  </div>
+                </div>
+
+                <button class="w-full bg-slate-800 hover:bg-slate-900 text-white py-3 rounded-2xl font-bold">
+                  儲存完整紀錄
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bip" class="hidden fade space-y-6">
+          <div>
+            <h3 class="text-2xl font-bold">行為介入方案（BIP）</h3>
+            <p class="text-slate-500 mt-1">建立與追蹤個別化行為支持策略</p>
+          </div>
+
+          <div class="card space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="text-sm text-slate-600">學生姓名</label>
+                <select>
+                  <option>王小明</option>
+                  <option>林小宇</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-sm text-slate-600">目標行為</label>
+                <input placeholder="例如：降低情緒爆發頻率">
+              </div>
+            </div>
+
+            <div>
+              <label class="text-sm text-slate-600">行為功能分析</label>
+              <textarea rows="3" placeholder="分析行為可能的功能與需求"></textarea>
+            </div>
+
+            <div>
+              <label class="text-sm text-slate-600">替代行為</label>
+              <textarea rows="3" placeholder="希望學生學會的替代行為"></textarea>
+            </div>
+
+            <div>
+              <label class="text-sm text-slate-600">預防策略</label>
+              <textarea rows="3" placeholder="如何降低行為發生機率"></textarea>
+            </div>
+
+            <div>
+              <label class="text-sm text-slate-600">增強策略</label>
+              <textarea rows="3" placeholder="成功時的增強方式"></textarea>
+            </div>
+
+            <div>
+              <label class="text-sm text-slate-600">危機處理方式</label>
+              <textarea rows="3" placeholder="高風險時的應對方式"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="text-sm text-slate-600">負責教師</label>
+                <input placeholder="輸入教師姓名">
+              </div>
+
+              <div>
+                <label class="text-sm text-slate-600">評估週期</label>
+                <select>
+                  <option>每週</option>
+                  <option>每兩週</option>
+                  <option>每月</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4">
+              <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl font-bold">
+                儲存方案
+              </button>
+
+              <button class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-2xl font-bold">
+                匯出 PDF
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="templates" class="hidden fade space-y-6">
+          <div>
+            <h3 class="text-2xl font-bold">介入方案模板庫</h3>
+            <p class="text-slate-500 mt-1">快速套用常見行為支持策略</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div class="card">
+              <div class="flex justify-between items-center mb-4">
+                <h4 class="text-xl font-bold">離座行為</h4>
+                <span class="tag bg-yellow-100 text-yellow-700">常用</span>
+              </div>
+
+              <ul class="text-sm text-slate-600 space-y-2 list-disc ml-5">
+                <li>使用視覺提示</li>
+                <li>縮短工作時間</li>
+                <li>設定座位增強制度</li>
+              </ul>
+
+              <button class="mt-5 w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl font-bold">
+                套用模板
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="flex justify-between items-center mb-4">
+                <h4 class="text-xl font-bold">情緒爆發</h4>
+                <span class="tag bg-red-100 text-red-700">高需求</span>
+              </div>
+
+              <ul class="text-sm text-slate-600 space-y-2 list-disc ml-5">
+                <li>建立冷靜區</li>
+                <li>教導情緒表達</li>
+                <li>提前預告轉換活動</li>
+              </ul>
+
+              <button class="mt-5 w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl font-bold">
+                套用模板
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="flex justify-between items-center mb-4">
+                <h4 class="text-xl font-bold">拒絕參與</h4>
+                <span class="tag bg-blue-100 text-blue-700">學習</span>
+              </div>
+
+              <ul class="text-sm text-slate-600 space-y-2 list-disc ml-5">
+                <li>降低任務難度</li>
+                <li>提供選擇權</li>
+                <li>分段完成工作</li>
+              </ul>
+
+              <button class="mt-5 w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl font-bold">
+                套用模板
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+    }
+
+    function logout() {
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+    }
+
+    function showPage(pageId) {
+      const pages = ['dashboard', 'students', 'records', 'bip', 'templates'];
+
+      pages.forEach(page => {
+        document.getElementById(page).classList.add('hidden');
+        document.getElementById('menu-' + page).classList.remove('active-menu');
+      });
+
+      document.getElementById(pageId).classList.remove('hidden');
+      document.getElementById('menu-' + pageId).classList.add('active-menu');
+    }
+  </script>
+</body>
+</html>
